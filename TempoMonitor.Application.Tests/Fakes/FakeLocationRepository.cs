@@ -1,4 +1,6 @@
 using TempoMonitor.Application.Abstractions.Locations;
+using TempoMonitor.Application.DTOs.Locations;
+using TempoMonitor.Application.UseCases.Locations;
 using TempoMonitor.Domain.Entities;
 
 namespace TempoMonitor.Application.Tests.Fakes;
@@ -13,9 +15,26 @@ public class FakeLocationRepository : ILocationRepository
         return Task.CompletedTask;
     }
 
-    public Task<List<Location>> GetAllAsync()
+    public Task<List<Location>> GetAllAsync(GetLocationsInput input)
     {
-        return Task.FromResult(Locations);
+        var query = Locations.AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(input.Name))
+        {
+            var name = input.Name.Trim().ToLower();
+            query = query.Where(location => location.Name.ToLower().Contains(name));
+        }
+        if (input.IsActive.HasValue)
+        {
+            query = query.Where(location => location.IsActive == input.IsActive.Value);
+        }
+        var pagedQuery = query
+            .OrderBy(location => location.Name)
+            .ThenBy(location => location.Id)
+            .Skip((input.Page - 1) * input.PageSize)
+            .Take(input.PageSize);
+
+        return Task.FromResult(pagedQuery.ToList());
     }
 
     public Task<Location?> GetByIdAsync(Guid id)

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using TempoMonitor.Application.DTOs.Locations;
 using TempoMonitor.Application.UseCases.Locations;
 using TempoMonitor.Web.Contracts.Locations;
 using TempoMonitor.Web.Mappers;
@@ -33,13 +34,41 @@ public class LocationsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll(GetAllLocations getAllLocations)
+    public async Task<IActionResult> GetAll(
+        GetAllLocations getAllLocations,
+        [FromQuery] string? name = null,
+        [FromQuery] bool? isActive = null,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10
+    )
     {
-        var locations = await getAllLocations.ExecuteAsync();
+        try
+        {
+            var input = new GetLocationsInput
+            {
+                Name = name,
+                IsActive = isActive,
+                Page = page,
+                PageSize = pageSize
+            };
+            var locations = await getAllLocations.ExecuteAsync(input);
 
-        var response = locations.Select(LocationMapper.ToResponse);
+            var response = locations.Select(LocationMapper.ToResponse);
 
-        return Ok(response);
+            return Ok(response);
+        }
+        catch (ArgumentException exception)
+        {
+            return BadRequest(new
+            {
+                message = exception.Message
+            });
+        }
+        catch (Exception)
+        {
+
+            throw;
+        }
     }
 
     [HttpGet("{id:guid}")]

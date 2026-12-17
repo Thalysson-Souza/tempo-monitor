@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TempoMonitor.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dbf72703761cb9b007ad0d25769b6b6dbdb33426")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc88e593424a5137affef3afd64050b2a6bcfac0")]
 [assembly: System.Reflection.AssemblyProductAttribute("TempoMonitor.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TempoMonitor.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

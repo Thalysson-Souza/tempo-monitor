@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "targets": {
     "net10.0": {
       "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.9": {
@@ -81,11 +81,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\Users\\desen\\OneDrive\\Documentos\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Application\\TempoMonitor.Application.csproj",
+      "projectUniqueName": "C:\\Users\\desen\\Documents\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Application\\TempoMonitor.Application.csproj",
       "projectName": "TempoMonitor.Application",
-      "projectPath": "c:\\Users\\desen\\OneDrive\\Documentos\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Application\\TempoMonitor.Application.csproj",
+      "projectPath": "C:\\Users\\desen\\Documents\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Application\\TempoMonitor.Application.csproj",
       "packagesPath": "C:\\Users\\desen\\.nuget\\packages\\",
-      "outputPath": "c:\\Users\\desen\\OneDrive\\Documentos\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Application\\obj\\",
+      "outputPath": "C:\\Users\\desen\\Documents\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Application\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
@@ -101,10 +101,11 @@
       },
       "frameworks": {
         "net10.0": {
+          "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\desen\\OneDrive\\Documentos\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Domain\\TempoMonitor.Domain.csproj": {
-              "projectPath": "C:\\Users\\desen\\OneDrive\\Documentos\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Domain\\TempoMonitor.Domain.csproj"
+            "C:\\Users\\desen\\Documents\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Domain\\TempoMonitor.Domain.csproj": {
+              "projectPath": "C:\\Users\\desen\\Documents\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Domain\\TempoMonitor.Domain.csproj"
             }
           }
         }
@@ -119,10 +120,11 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.200"
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net10.0": {
+        "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": {
@@ -146,7 +148,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

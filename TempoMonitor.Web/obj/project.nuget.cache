@@ -1,10 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "YhpEQf2kXT0=",
+  "dgSpecHash": "fMmADcnPkiE=",
   "success": true,
-  "projectFilePath": "C:\\Users\\desen\\OneDrive\\Documentos\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Web\\TempoMonitor.Web.csproj",
+  "projectFilePath": "C:\\Users\\desen\\Documents\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Web\\TempoMonitor.Web.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\desen\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
+    "C:\\Users\\desen\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\10.0.9\\microsoft.aspnetcore.identity.entityframeworkcore.10.0.9.nupkg.sha512",
     "C:\\Users\\desen\\.nuget\\packages\\microsoft.build.framework\\18.0.2\\microsoft.build.framework.18.0.2.nupkg.sha512",
     "C:\\Users\\desen\\.nuget\\packages\\microsoft.codeanalysis.analyzers\\3.11.0\\microsoft.codeanalysis.analyzers.3.11.0.nupkg.sha512",
     "C:\\Users\\desen\\.nuget\\packages\\microsoft.codeanalysis.common\\5.0.0\\microsoft.codeanalysis.common.5.0.0.nupkg.sha512",
@@ -31,5 +32,18 @@
     "C:\\Users\\desen\\.nuget\\packages\\system.composition.runtime\\9.0.0\\system.composition.runtime.9.0.0.nupkg.sha512",
     "C:\\Users\\desen\\.nuget\\packages\\system.composition.typedparts\\9.0.0\\system.composition.typedparts.9.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "O pacote 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.9 tem uma moderado vulnerabilidade de gravidade conhecida, https://github.com/advisories/GHSA-47j5-f64q-w7xc",
+      "projectPath": "C:\\Users\\desen\\Documents\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Web\\TempoMonitor.Web.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\desen\\Documents\\Thalysson\\Projetos\\tempo-monitor\\tempo-monitor\\TempoMonitor.Web\\TempoMonitor.Web.csproj",
+      "libraryId": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

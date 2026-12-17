@@ -175,6 +175,58 @@ public class LocationsControllerTests
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
+    [Fact]
+    public async Task GetLocations_ShouldFilterByName_WhenNameIsProvided()
+    {
+        await using var factory = new WebApplicationFactory<Program>();
+        using var client = factory.CreateClient();
+
+        var uniqueName = $"Teste-{Guid.NewGuid():N}";
+
+        var request = CreateValidRequest();
+        request.Name = $"{uniqueName} Principal";
+
+        var createResponse = await client.PostAsJsonAsync("/locations", request);
+
+        Assert.Equal(HttpStatusCode.OK, createResponse.StatusCode);
+
+        var createdLocation = await createResponse.Content.ReadFromJsonAsync<LocationResponse>();
+
+        Assert.NotNull(createdLocation);
+
+        var response = await client.GetAsync($"/locations?name={uniqueName}&page=1&pageSize=10");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+        var locations = await response.Content.ReadFromJsonAsync<List<LocationResponse>>();
+
+        Assert.NotNull(locations);
+
+        var location = Assert.Single(locations);
+        Assert.Equal(createdLocation.Id, location.Id);
+        Assert.Equal(request.Name, location.Name);
+    }
+
+    [Theory]
+    [InlineData(0, 10)]
+    [InlineData(-1, 10)]
+    [InlineData(1, 0)]
+    [InlineData(1, -1)]
+    [InlineData(1, 101)]
+    public async Task GetLocations_ShouldReturnBadRequest_WhenPaginationIsInvalid(
+        int page,
+        int pageSize
+    )
+    {
+        await using var factory = new WebApplicationFactory<Program>();
+        using var client = factory.CreateClient();
+
+        var response = await client.GetAsync($"/locations?page={page}&pageSize={pageSize}");
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    #region Private
     private static CreateLocationRequest CreateValidRequest()
     {
         return new CreateLocationRequest
@@ -209,4 +261,5 @@ public class LocationsControllerTests
 
         return location;
     }
+    #endregion
 }
