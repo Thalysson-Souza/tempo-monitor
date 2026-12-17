@@ -15,3 +15,13 @@ GET http://localhost:5172/locations
 ###
 
 GET http://localhost:5172/locations/74d3cfaf-7c64-4da2-9af2-6ce118910736 
+
+### Cadastrar usuário
+POST http://localhost:5172/users
+Content-Type: application/json
+
+{
+  "name": "Thalysson",
+  "email": "thalysson02@example.com",
+  "password": "123"
+}

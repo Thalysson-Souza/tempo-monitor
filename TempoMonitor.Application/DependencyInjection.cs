@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using TempoMonitor.Application.UseCases.Locations;
+using TempoMonitor.Application.UseCases.Users;
 
 namespace TempoMonitor.Application;
 
@@ -12,6 +13,7 @@ public static class DependencyInjection
         services.AddScoped<GetLocationById>();
         services.AddScoped<DeactivateLocation>();
         services.AddScoped<UpdateLocation>();
+        services.AddScoped<RegisterUser>();
 
         return services;
     }
